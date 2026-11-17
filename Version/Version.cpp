@@ -1,12 +1,28 @@
 #include <filesystem>
 #include <Windows.h>
 #include <iostream>
+#include <string>
 
 std::filesystem::path get_exe_path()
 {
-	wchar_t buffer[MAX_PATH];
-    GetModuleFileNameW(NULL, buffer, _countof(buffer));
-    return std::filesystem::path(buffer).parent_path();
+	// Grow the buffer until the whole path fits; a fixed MAX_PATH buffer
+	// silently truncates longer install paths.
+	std::wstring buffer(MAX_PATH, L'\0');
+	for (;;)
+	{
+		const auto length = GetModuleFileNameW(NULL, buffer.data(), static_cast<DWORD>(buffer.size()));
+		if (length == 0)
+			return {};
+		if (length < buffer.size())
+		{
+			buffer.resize(length);
+			break;
+		}
+		if (buffer.size() >= 32768)
+			return {};
+		buffer.resize(buffer.size() * 2);
+	}
+	return std::filesystem::path(buffer).parent_path();
 }
 
 std::filesystem::path find_api_directory()

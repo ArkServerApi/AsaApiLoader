@@ -301,6 +301,7 @@ auto reject_bad_load(auto result, auto process_handle, auto data) -> bool
         break;
     case loader_results::InvalidApiInit:
         error = "Unable To Init Api";
+        break;
     default:
         error = "Unknown Loader Result";
     }
