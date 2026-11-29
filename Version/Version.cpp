@@ -27,12 +27,12 @@ std::filesystem::path get_exe_path()
 
 std::filesystem::path find_api_directory()
 {
-    return get_exe_path()/"ArkApi";
+	return get_exe_path()/"ArkApi";
 }
 
 std::filesystem::path find_dll()
 {
-    return find_api_directory()/"AsaApi.dll";
+	return find_api_directory()/"AsaApi.dll";
 }
 
 std::filesystem::path get_sys_path()

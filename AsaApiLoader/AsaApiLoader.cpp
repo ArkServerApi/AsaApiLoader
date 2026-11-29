@@ -74,9 +74,9 @@ int main() {
     if (job && !AssignProcessToJobObject(job, procInfo.hProcess))
         logger::warning("Unable To Assign Server To Job Object, LastError: {}", GetLastError());
 
-    const auto result = inject(procInfo.dwProcessId, dll);
+    const auto injected = inject(procInfo.dwProcessId, dll);
 
-    if (!result)
+    if (!injected)
     {
         const auto code = reject(procInfo.hProcess);
         CloseHandle(procInfo.hThread);
